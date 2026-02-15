@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generador aleatorio 3 en 1: colores, frases y números - Proyecto de Dai Pedrique">
+    <title>Generador Aleatorio | Dai Pedrique</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎲 Generador Aleatorio</h1>
+            <p class="subtitle">3 en 1: Colores, Frases y Números - Por <span class="highlight">Dai Pedrique</span></p>
+        </header>
+
+        <!-- Selector de modo -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="color">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                Colores
+            </button>
+            <button class="mode-btn" data-mode="quote">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                Frases
+            </button>
+            <button class="mode-btn" data-mode="number">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                Números
+            </button>
+        </div>
+
+        <!-- Área principal de generación -->
+        <div class="generator-app">
+            <!-- Modo Color -->
+            <div class="generator-mode active" id="colorMode">
+                <div class="color-display" id="colorDisplay">
+                    <div class="color-box" id="colorBox"></div>
+                    <div class="color-info">
+                        <h2 id="colorHex">#7c3aed</h2>
+                        <p class="color-rgb" id="colorRgb">RGB(124, 58, 237)</p>
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="generateColor()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Generar Color
+                </button>
+                <button class="copy-btn" onclick="copyColor()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copiar código
+                </button>
+            </div>
+
+            <!-- Modo Frases -->
+            <div class="generator-mode" id="quoteMode">
+                <div class="quote-display">
+                    <div class="quote-icon">💭</div>
+                    <blockquote id="quoteText">
+                        "El éxito es la suma de pequeños esfuerzos repetidos día tras día."
+                    </blockquote>
+                    <p class="quote-author" id="quoteAuthor">- Robert Collier</p>
+                </div>
+                <button class="generate-btn" onclick="generateQuote()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Generar Frase
+                </button>
+                <button class="copy-btn" onclick="copyQuote()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copiar frase
+                </button>
+            </div>
+
+            <!-- Modo Números -->
+            <div class="generator-mode" id="numberMode">
+                <div class="number-display">
+                    <div class="number-box">
+                        <h2 class="number-label">Tus números de la suerte</h2>
+                        <div class="numbers-grid" id="numbersGrid">
+                            <div class="number-item">7</div>
+                            <div class="number-item">13</div>
+                            <div class="number-item">21</div>
+                            <div class="number-item">42</div>
+                            <div class="number-item">88</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="number-controls">
+                    <div class="control-group">
+                        <label for="minNumber">Mínimo:</label>
+                        <input type="number" id="minNumber" value="1" min="0" max="999">
+                    </div>
+                    <div class="control-group">
+                        <label for="maxNumber">Máximo:</label>
+                        <input type="number" id="maxNumber" value="100" min="1" max="9999">
+                    </div>
+                    <div class="control-group">
+                        <label for="countNumber">Cantidad:</label>
+                        <input type="number" id="countNumber" value="5" min="1" max="10">
+                    </div>
+                </div>
+                <button class="generate-btn" onclick="generateNumbers()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <polyline points="1 20 1 14 7 14"></polyline>
+                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                    </svg>
+                    Generar Números
+                </button>
+                <button class="copy-btn" onclick="copyNumbers()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    Copiar números
+                </button>
+            </div>
+        </div>
+
+        <!-- Info del proyecto -->
+        <div class="project-info">
+            <p>💜 Generador 3 en 1 con HTML, CSS y JavaScript</p>
+            <p>Desarrollado por <a href="https://github.com/Dai-Pedrique" target="_blank">Dai Pedrique</a></p>
+        </div>
+
+        <!-- Características -->
+        <div class="features">
+            <h3>✨ Características:</h3>
+            <ul>
+                <li>🎨 Generador de colores aleatorios con código HEX y RGB</li>
+                <li>💬 50+ frases motivacionales inspiradoras</li>
+                <li>🎲 Generador de números personalizables</li>
+                <li>📋 Copiar al portapapeles con un click</li>
+                <li>🎭 Animaciones suaves y diseño moderno</li>
+                <li>📱 100% responsive y optimizado</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
